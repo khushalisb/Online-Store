@@ -10,7 +10,7 @@ As a customer , I want to Register on the system, so that i can interact with th
 
 As a shopkeaper, I want to register in the system ,so i can view the store Management.
 
-##User-3 custmer Login
+##User-3: custmer Login
 
 As a Customer i want to log in the  system , so i can  view the vegetables and add them to cart.
 
