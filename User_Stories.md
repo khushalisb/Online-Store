@@ -1,6 +1,6 @@
 #2. User Story Creation
 
-##Online Fruit and vegetable Store
+Online Fruit and vegetable Store
 
 ##User-1: Customer Registration
 
