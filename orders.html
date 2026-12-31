@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders | Krushi{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin_dashboard') }}" class="back-button">
+    ← Back to Admin Dashboard
+</a>
+<div class="page-heading">
+    <h1>My Orders</h1>
+    <p>View your previous orders.</p>
+</div>
+
+<div class="orders-container">
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-box">
+
+            <div class="order-header">
+                <h2>Order #{{ order.id }}</h2>
+                <span>{{ order.status }}</span>
+            </div>
+
+            <p>
+                <strong>Date:</strong>
+                {{ order.order_date }}
+            </p>
+
+            <!-- Products in this order -->
+            <div class="order-products">
+
+                <h3>Ordered Products</h3>
+
+                {% for item in order["items"] %}
+
+                <div class="order-product">
+
+                    <div>
+                        <strong>{{ item.display_name }}</strong>
+                        <p>
+                            Weight: {{ item.weight }}
+                            | Quantity: {{ item.quantity }}
+                        </p>
+                    </div>
+
+                    <strong>
+                        ₹{{ item.price * item.quantity }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <p>
+                <strong>Payment:</strong>
+                {{ order.payment_method }}
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ order.total_amount }}
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong>
+                {{ order.address }},
+                {{ order.city }} -
+                {{ order.pincode }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h2>No Orders Yet</h2>
+
+            <p>You have not placed any orders.</p>
+
+            <a href="{{ url_for('home') }}">
+                Start Shopping
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

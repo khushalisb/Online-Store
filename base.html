@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Krushi{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style1.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('home') }}" class="logo">Krushi</a>
+            <nav class="top-nav">
+                <a href="{{ url_for('cart') }}" title="Cart">
+                    <i class="fa-solid fa-cart-shopping"></i><span>Cart</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </a>
+                <button class="nav-button" id="filterButton" title="Filter">
+                    <i class="fa-solid fa-filter"></i><span>Filter</span>
+                </button>
+                <button class="nav-button" id="searchButton" title="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i><span>Search</span>
+                </button>
+                <a href="{{ url_for('orders') }}" title="Account">
+                    <i class="fa-solid fa-user"></i><span>Account</span>
+                </a>
+                <a href="{{ url_for('admin_login') }}" title="Admin">
+                    <i class="fa-solid fa-user-shield"></i>
+                     <span>Admin</span>
+                </a>
+                
+            </nav>
+        </div>
+        <div class="search-area" id="searchArea">
+            <input type="text" id="searchInput" placeholder="Search fruits or vegetables...">
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <a href="{{ url_for('home') }}"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="{{ url_for('fruits') }}"><i class="fa-solid fa-apple-whole"></i> Fruits</a>
+        <a href="{{ url_for('vegetables') }}"><i class="fa-solid fa-carrot"></i> Vegetables</a>
+        <a href="{{ url_for('orders') }}"><i class="fa-solid fa-user"></i> Account</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

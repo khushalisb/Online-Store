@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory | Krushi{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="back-button">
+    ← Back to Admin Dashboard
+</a>
+
+<div class="page-heading">
+    <h1>Inventory</h1>
+    <p>View available product stock.</p>
+</div><br><br>
+
+<div class="orders-container">
+
+    {% for item in inventory %}
+
+    <div class="order-box">
+
+        <h2>{{ item.display_name }}</h2>
+
+        <p>
+            <strong>Category:</strong>
+            {{ item.category }}
+        </p>
+
+        <p>
+            <strong>Weight:</strong>
+            {{ item.weight }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ item.price }}
+        </p>
+
+        <p>
+            <strong>Available Stock:</strong>
+            {{ item.stock_quantity }}
+        </p>
+
+    </div><br><br>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

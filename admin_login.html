@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Krushi{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <h1>Admin Login</h1>
+
+    <p>Login to access the Krushi admin panel.</p>
+
+</div>
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h2>Admin Login</h2>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter admin email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter admin password"
+                required
+            >
+
+            <button type="submit" class="auth-button">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Admin access only
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

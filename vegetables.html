@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Vegetables | Krushi{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Fresh Vegetables</h1><p>Fresh and quality vegetables for your daily needs.</p></div>
+<div class="product-grid">
+    {% for product in page_products %}{% include 'components/product_card.html' %}{% endfor %}
+</div>
+{% endblock %}

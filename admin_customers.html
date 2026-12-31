@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Customers | Krushi{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin_dashboard') }}" class="back-button">
+    ← Back to Admin Dashboard
+</a><br>
+<div class="page-heading">
+    <h1>Customers</h1>
+    <p>View registered customers.</p>
+</div>
+<br><br>
+<div class="orders-container">
+
+    {% if customers %}
+
+        {% for customer in customers %}
+
+        <div class="order-box">
+
+            <h2>{{ customer.name }}</h2>
+
+            <p>
+                <strong>Email:</strong>
+                {{ customer.email }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ customer.phone }}
+            </p>
+
+        </div><br><br>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+            <i class="fa-solid fa-users"></i>
+            <h2>No Customers</h2>
+            <p>No registered customers are available.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

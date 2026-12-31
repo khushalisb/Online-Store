@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Cart | Krushi{% endblock %}
+{% block content %}
+<div class="page-heading"><h1>Your Cart</h1><p>Review your selected products.</p></div>
+<div id="emptyCart" class="empty-cart"><br>Oops! Nothing Pluckek'd<br><br>Lets get plukk'n <br>
+    <br>Lots to explore<br><br>Your cart is empty. </div>
+<div id="cartItems" class="cart-list"></div>
+<div id="cartSummary" class="cart-summary" style="display:none;">
+    <h2>Cart Summary</h2>
+    <p>Total Items: <span id="totalItems">0</span></p>
+    <p class="cart-total">Total: ₹<span id="totalAmount">0</span></p>
+   <a href="{{ url_for('checkout') }}" class="checkout-button">
+    Proceed to Checkout
+</a>
+</div>
+{% endblock %}

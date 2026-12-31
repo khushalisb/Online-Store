@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Orders | Krushi{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin_dashboard') }}" class="back-button">
+    ← Back to Admin Dashboard
+</a>
+<div class="page-heading">
+    <h1>Manage Orders</h1>
+    <p>View all customer orders.</p>
+</div>
+
+<div class="orders-container">
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-box"><br><br>
+
+            <div class="order-header">
+                <h2>Order : {{ order.id }}</h2>
+                <form method="POST"
+      action="{{ url_for('admin_update_status', order_id=order.id) }}">
+
+    <select name="status">
+
+        <option value="Pending"
+            {% if order.status == "Pending" %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="Confirmed"
+            {% if order.status == "Confirmed" %}selected{% endif %}>
+            Confirmed
+        </option>
+
+        <option value="Shipped"
+            {% if order.status == "Shipped" %}selected{% endif %}>
+            Shipped
+        </option>
+
+        <option value="Delivered"
+            {% if order.status == "Delivered" %}selected{% endif %}>
+            Delivered
+        </option>
+
+        <option value="Cancelled"
+            {% if order.status == "Cancelled" %}selected{% endif %}>
+            Cancelled
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Update
+    </button>
+
+</form>
+            </div>
+
+            <p>
+                <strong>Customer:</strong>
+                {{ order.full_name }}
+            </p>
+
+            <p>
+                <strong>Mobile:</strong>
+                {{ order.mobile }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ order.email }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ order.order_date }}
+            </p>
+
+            <p>
+                <strong>Payment:</strong>
+                {{ order.payment_method }}
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ order.total_amount }}
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong>
+                {{ order.address }},
+                {{ order.city }} -
+                {{ order.pincode }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-orders">
+            <i class="fa-solid fa-box-open"></i>
+            <h2>No Orders</h2>
+            <p>No customer orders are available.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

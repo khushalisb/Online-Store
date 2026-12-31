@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Krushi | Fresh Fruits & Vegetables{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-text">
+
+        <p class="small-heading">
+            Fresh • Healthy • Delivered
+        </p>
+
+        <h1>
+            Fresh fruits & vegetables<br>
+            from farm to your door
+        </h1>
+
+        <p class="hero-description">
+            Shop quality fruits and vegetables at simple prices.
+            Choose the quantity you need and order easily online.
+        </p>
+
+        <div class="benefits">
+            <span>
+                <i class="fa-solid fa-seedling"></i>
+                Farm Fresh
+            </span>
+
+            <span>
+                <i class="fa-solid fa-leaf"></i>
+                Quality Checked
+            </span>
+
+            <span>
+                <i class="fa-solid fa-box"></i>
+                Hygienically Packed
+            </span>
+
+            <span>
+                <i class="fa-solid fa-truck"></i>
+                Home Delivery
+            </span>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="{{ url_for('static', filename='images/homefruitimg.jpg') }}"
+            alt="Fresh fruits and vegetables"
+        >
+    </div>
+
+</section>
+
+
+<!-- FRUITS SECTION -->
+
+<section class="product-section">
+    <div class="section-heading">
+        <div>
+            <h2>Discover the newest delights</h2>
+            <p>Fresh fruits, selected for you</p>
+        </div>
+
+        <a href="{{ url_for('fruits') }}" class="view-all">
+            View All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products if product.category == "fruit" %}
+            {% if loop.index <= 4 %}
+                {% include 'components/product_card.html' %}
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- VEGETABLES SECTION -->
+
+<section class="product-section">
+    <div class="section-heading">
+        <div>
+            <h2>Start your day with Fresh Veggies!</h2>
+            <p>Fresh, clean and ready to shop</p>
+        </div>
+
+        <a href="{{ url_for('vegetables') }}" class="view-all">
+            View All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products if product.category == "vegetable" %}
+            {% if loop.index <= 4 %}
+                {% include 'components/product_card.html' %}
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

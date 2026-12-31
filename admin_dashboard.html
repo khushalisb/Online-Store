@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Krushi{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Admin Dashboard</h1><br><br>
+
+    <p>
+        Welcome, {{ session["admin_name"] }}
+    </p>
+</div>
+
+<div class="admin-dashboard">
+
+    <a href="{{ url_for('admin_orders') }}" class="admin-card">
+
+    <i class="fa-solid fa-box"></i>
+
+    <h2>Orders</h2>
+
+    <p>View and manage customer orders.</p>
+
+</a><br><br>
+
+    <a href="{{ url_for('admin_customers') }}" class="admin-card">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h2>Customers</h2>
+
+         <p>View registered customers.</p>
+
+    </a><br><br>
+
+    <a href="{{ url_for('admin_products') }}" class="admin-card">
+
+         <i class="fa-solid fa-apple-whole"></i>
+
+         <h2>Products</h2>
+
+         <p>View and manage products.</p>
+
+    </a><br><br>
+
+    <a href="{{ url_for('admin_inventory') }}" class="admin-card">
+
+    <i class="fa-solid fa-warehouse"></i>
+
+    <h2>Inventory</h2>
+
+    <p>Check available stock.</p>
+
+</a><br><br>
+
+</div>
+
+{% endblock %}
