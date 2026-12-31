@@ -18,4 +18,4 @@ As a Customer , I want to look the items , so i can add them into the cart to bu
 As a Shopkeaper , I want to Login into the system , so i can take a look on inventory.
 
 ###User-6: Shopkeaper bill magmt
-As a Shopkeaper , I want to view the bills so i can manage theme.
+As a Shopkeaper , I want to view the bills, so i can manage theme.
